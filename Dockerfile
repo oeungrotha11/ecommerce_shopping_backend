@@ -2,6 +2,8 @@
 # PHP runtime
 FROM dunglas/frankenphp:1-php8.2-alpine AS php-base
 
+RUN apk add --no-cache ca-certificates && update-ca-certificates
+
 RUN install-php-extensions \
     pdo_mysql \
     bcmath \
