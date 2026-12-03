@@ -18,6 +18,8 @@ RUN install-php-extensions \
 
 WORKDIR /app
 
+COPY Caddyfile /etc/frankenphp/Caddyfile
+
 # Install PHP dependencies
 FROM php-base AS vendor
 

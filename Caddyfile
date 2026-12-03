@@ -1,0 +1,9 @@
+
+{
+    admin off
+}
+
+:{$PORT:8080} {
+    root * /app/public
+    php_server
+}
