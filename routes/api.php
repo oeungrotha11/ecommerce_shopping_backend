@@ -352,4 +352,11 @@ Route::middleware(['auth:sanctum', 'admin'])
             AdminOrderController::class,
             'updatePaymentStatus'
         ]);
+
+        Route::get('/health', function () {
+            return response()->json([
+                'status' => 'ok',
+                'message' => 'Laravel API is running',
+            ]);
+        });
     });
