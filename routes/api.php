@@ -31,6 +31,13 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
+Route::get('/health', function () {
+    return response()->json([
+        'status' => 'ok',
+        'message' => 'Laravel API is running',
+    ]);
+});
+
 // Products / Categories / Brands
 // Customer can view these without login
 Route::get('/categories', [CategoryController::class, 'index']);
@@ -352,11 +359,4 @@ Route::middleware(['auth:sanctum', 'admin'])
             AdminOrderController::class,
             'updatePaymentStatus'
         ]);
-
-        Route::get('/health', function () {
-            return response()->json([
-                'status' => 'ok',
-                'message' => 'Laravel API is running',
-            ]);
-        });
     });
