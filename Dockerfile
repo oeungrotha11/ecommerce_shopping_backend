@@ -67,4 +67,4 @@ ENV LOG_CHANNEL=stderr
 
 EXPOSE 8080
 
-CMD ["sh", "-c", "exec frankenphp php-server --root public --listen 0.0.0.0:${PORT:-8080}"]
+CMD ["sh", "-c", "export SERVER_NAME=\":${PORT:-8080}\" && exec frankenphp run --config /etc/frankenphp/Caddyfile"]
