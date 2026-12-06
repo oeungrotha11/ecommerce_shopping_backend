@@ -70,7 +70,8 @@ RUN mkdir -p \
 ENV APP_ENV=production
 ENV APP_DEBUG=false
 ENV LOG_CHANNEL=stderr
+ENV VIEW_COMPILED_PATH=/tmp/laravel/views
 
 EXPOSE 8080
 
-CMD ["sh", "-c", "export SERVER_NAME=\":${PORT:-8080}\" && exec frankenphp run --config /etc/frankenphp/Caddyfile"]
+CMD ["sh", "-c", "mkdir -p /tmp/laravel/views && export SERVER_NAME=\":${PORT:-8080}\" && exec frankenphp run --config /etc/frankenphp/Caddyfile"]
